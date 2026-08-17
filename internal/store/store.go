@@ -90,7 +90,7 @@ func (s *Store) Snapshot() error {
 }
 
 func (s *Store) snapshotLocked() []domain.Task {
-	tasks := make([]domain.Task, len(s.tasks))
+	tasks := make([]domain.Task, 0, len(s.tasks))
 	for _, t := range s.tasks {
 		tasks = append(tasks, t)
 	}
